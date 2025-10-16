@@ -1,0 +1,140 @@
+<html>
+  <head>
+    <title>Exercise 56 - String Processing</title>
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: center;
+        font-size: 18px;
+      }
+      textarea {
+        width: 95%;
+        height: 80px;
+      }
+      button {
+        width: 100%;
+        height: 35px;
+        font-size: 14px;
+      }
+      .fieldset-container {
+        display: flex;
+        justify-content: space-around;
+      }
+      fieldset {
+        width: 45%;
+      }
+    </style>
+
+    <script type="text/javascript">
+      function enter_data() {
+        txt_result.value = txt_input.value
+      }
+
+      function count_uppercase() {
+        let s = txt_input.value
+        let count = 0
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] >= "A" && s[i] <= "Z") count++
+        }
+        txt_result.value = "Number of uppercase letters: " + count
+      }
+
+      function uppercase_display() {
+        txt_result.value = txt_input.value.toUpperCase()
+      }
+
+      function lowercase_display() {
+        txt_result.value = txt_input.value.toLowerCase()
+      }
+
+      function one_word_per_line() {
+        txt_result.value = txt_input.value.split(" ").join("\n")
+      }
+
+      function word_count() {
+        let s = txt_input.value.trim()
+        if (s == "") {
+          txt_result.value = "Word count: 0"
+          return
+        }
+        let arr = s.split(/\s+/)
+        txt_result.value = "Word count: " + arr.length
+      }
+
+      function count_lowercase() {
+        let s = txt_input.value
+        let count = 0
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] >= "a" && s[i] <= "z") count++
+        }
+        txt_result.value = "Number of lowercase letters: " + count
+      }
+
+      function print_vowels_consonants() {
+        let s = txt_input.value.toLowerCase()
+        let vowels = ""
+        let consonants = ""
+        for (let i = 0; i < s.length; i++) {
+          let ch = s[i]
+          if ("aeiou".includes(ch)) vowels += ch
+          else if (ch >= "a" && ch <= "z") consonants += ch
+        }
+        txt_result.value =
+          "Vowels: " + vowels + "\nConsonants: " + consonants
+      }
+
+      function open_w3c() {
+        window.open("https://www.w3schools.com/js/js_string_methods.asp")
+      }
+    </script>
+  </head>
+
+  <body>
+    <form name="frm_string">
+      
+        <h2>Using String Processing functions</h2>
+            <div class="fieldset-container">
+      <fieldset>
+        <legend><b>Input Data:</b></legend>
+        <textarea id="txt_input"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><b>Result:</b></legend>
+        <textarea id="txt_result"></textarea>
+      </fieldset>
+    </div>
+        <table >
+            <tr>
+            <td><button type="button" onclick="enter_data()">Enter Data</button></td>
+            <td><button type="button" onclick="count_uppercase()">Count the number of uppercase characters</button></td>
+          </tr>
+
+          <tr>
+            <td><button type="button" onclick="uppercase_display()">Uppercase display</button></td>
+            <td><button type="button" onclick="one_word_per_line()">Output one word per line</button></td>
+          </tr>
+
+          <tr>
+            <td><button type="button" onclick="lowercase_display()">lowercase display</button></td>
+            <td><button type="button" onclick="word_count()">Word count</button></td>
+          </tr>
+
+          <tr>
+            <td><button type="button" onclick="count_lowercase()">Count the number of lowercase characters</button></td>
+            <td><button type="button" onclick="print_vowels_consonants()">print vowels, consonants</button></td>
+          </tr>
+
+          <tr>
+            <td colspan="2">
+              <button type="button" onclick="open_w3c()">W3C's String Processing Website</button>
+            </td>
+          </tr>
+        </table>
+      </fieldset>
+    </form>
+  </body>
+</html>
